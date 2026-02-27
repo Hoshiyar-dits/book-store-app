@@ -1,0 +1,11 @@
+<% breakdown = rating_breakdown_from_reviews(reviews) %>
+<div class="rating-breakdown">
+  <h3>Rating Breakdown</h3>
+  <% 5.downto(1) do |star| %>
+    <p>
+      <span class="stars"><%= star_icons(star) %></span>
+      <strong><%= breakdown[star] %></strong>
+      user<%= "s" if breakdown[star] != 1 %>
+    </p>
+  <% end %>
+</div>

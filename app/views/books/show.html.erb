@@ -1,0 +1,51 @@
+<%= turbo_stream_from @book %>
+
+<article class="book-show-card">
+  <div class="book-show-cover"><%= cover_photo_for(@book, resize_to: [320, 480]) %></div>
+  <div class="book-show-content">
+    <p class="meta"><%= @book.category.name %></p>
+    <h1><%= @book.title %></h1>
+    <p class="description"><%= @book.description %></p>
+    <p class="price"><%= number_to_currency(@book.price) %></p>
+    <p class="authors"><strong>By:</strong> <%= @book.authors.map(&:display_name).join(", ") %></p>
+    <div class="tag-row">
+      <span class="label">Tags</span>
+      <% if @book.tags.any? %>
+        <% @book.tags.each do |tag| %>
+          <%= link_to tag.name, books_path(tag: tag.name), class: "tag-badge" %>
+        <% end %>
+      <% else %>
+        <span class="muted">None</span>
+      <% end %>
+    </div>
+
+    <%= render "average_rating", book: @book %>
+    <% if @can_reply_to_reviews %>
+      <%= render "rating_breakdown", reviews: @reviews %>
+    <% end %>
+  </div>
+</article>
+
+<section class="reviews-panel">
+  <h2>Reviews</h2>
+  <div id="reviews">
+    <%= render partial: "reviews/review", collection: @reviews, as: :review, locals: { book: @book, allow_reply: @can_reply_to_reviews, viewer_signed_in: user_signed_in?, viewer_user_id: current_user&.id } %>
+  </div>
+</section>
+
+<section id="review_form" class="review-form-panel">
+  <% if user_signed_in? %>
+    <%= render "reviews/form", book: @book, review: @review %>
+  <% else %>
+    <p><%= link_to "Sign in", new_user_session_path %> to leave a review.</p>
+  <% end %>
+</section>
+
+<% if user_signed_in? && book_owned_by_current_author?(@book) %>
+  <p class="tag-row actions-row">
+    <%= link_to "Edit Book", edit_book_path(@book), class: "btn btn-outline" %>
+    <%= button_to "Delete Book", book_path(@book), method: :delete, data: { turbo_confirm: "Delete this book?" }, class: "btn btn-outline" %>
+  </p>
+<% end %>
+
+<p><%= link_to "Back to books", books_path, class: "btn btn-outline" %></p>

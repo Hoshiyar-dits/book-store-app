@@ -1,0 +1,9 @@
+{
+  "name": "Book Store App",
+  "short_name": "BookStore",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1b3a57",
+  "icons": []
+}

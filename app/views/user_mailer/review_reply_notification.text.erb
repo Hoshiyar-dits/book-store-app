@@ -1,0 +1,11 @@
+Author replied to your review
+
+Hello <%= @user.name.presence || @user.email %>,
+
+The author replied to your review on "<%= @book.title %>".
+
+Your rating: <%= @review.rating %>/5
+Your review: <%= @review.review %>
+Author reply: <%= @review_reply.body %>
+
+View book: <%= book_url(@book) %>

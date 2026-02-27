@@ -1,0 +1,41 @@
+<section class="hero">
+  <h1>My Books</h1>
+  <p>Track all books you authored and the reviews readers left.</p>
+</section>
+
+<p><%= link_to "Add New Book", new_book_path, class: "btn btn-solid" %></p>
+
+<section class="books-grid">
+  <% @books.each do |book| %>
+    <article class="book-card">
+      <div class="book-cover">
+        <%= cover_photo_for(book, resize_to: [200, 300]) %>
+      </div>
+      <div class="book-content">
+        <h2><%= link_to book.title, book_path(book) %></h2>
+        <p class="price"><%= number_to_currency(book.price) %></p>
+        <p class="description"><%= truncate(book.description.to_s, length: 120) %></p>
+        <div class="tag-row">
+          <% book.tags.each do |tag| %>
+            <span class="tag-badge"><%= tag.name %></span>
+          <% end %>
+        </div>
+        <p class="authors"><strong>Reviews:</strong> <%= book.reviews.count %></p>
+        <p class="authors">
+          <strong>Average:</strong>
+          <span class="stars"><%= star_icons(book.average_rating.round) %></span>
+          (<%= format("%.2f", book.average_rating) %>)
+        </p>
+        <%= render "books/rating_breakdown", reviews: book.reviews %>
+
+        <div id="reviews">
+          <%= render partial: "reviews/review", collection: book.reviews.order(created_at: :desc), as: :review, locals: { book: book, allow_reply: true, viewer_signed_in: true, viewer_user_id: current_user.id } %>
+        </div>
+        <div class="tag-row actions-row">
+          <%= link_to "Edit", edit_book_path(book), class: "btn btn-outline" %>
+          <%= button_to "Delete", book_path(book), method: :delete, data: { turbo_confirm: "Delete this book?" }, class: "btn btn-outline" %>
+        </div>
+      </div>
+    </article>
+  <% end %>
+</section>

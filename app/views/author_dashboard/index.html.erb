@@ -1,0 +1,33 @@
+<section class="hero">
+  <h1>Dashboard - All Books</h1>
+  <p>Browse all books. You can edit and delete only books you authored.</p>
+</section>
+
+<p><%= link_to "Add New Book", new_book_path, class: "btn btn-solid" %></p>
+
+<section class="books-grid">
+  <% @books.each do |book| %>
+    <article class="book-card">
+      <div class="book-cover">
+        <%= cover_photo_for(book, resize_to: [200, 300]) %>
+      </div>
+      <div class="book-content">
+        <h2><%= link_to book.title, book_path(book) %></h2>
+        <p class="authors"><strong>By:</strong> <%= book.authors.map(&:display_name).join(", ") %></p>
+        <p class="price"><%= number_to_currency(book.price) %></p>
+        <p class="description"><%= truncate(book.description.to_s, length: 120) %></p>
+        <div class="tag-row">
+          <% book.tags.each do |tag| %>
+            <span class="tag-badge"><%= tag.name %></span>
+          <% end %>
+        </div>
+        <% if book_owned_by_current_author?(book) %>
+          <div class="tag-row actions-row">
+            <%= link_to "Edit", edit_book_path(book), class: "btn btn-outline" %>
+            <%= button_to "Delete", book_path(book), method: :delete, data: { turbo_confirm: "Delete this book?" }, class: "btn btn-outline" %>
+          </div>
+        <% end %>
+      </div>
+    </article>
+  <% end %>
+</section>

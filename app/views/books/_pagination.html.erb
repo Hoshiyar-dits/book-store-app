@@ -1,0 +1,17 @@
+<nav class="pagination">
+  <% if @page > 1 %>
+    <%= link_to "Prev", books_path(page: @page - 1, per_page: @per_page, category_id: @selected_category_id, tag: @selected_tag), class: "page-link" %>
+  <% end %>
+
+  <% pagination_window(@page, @total_pages).each do |num| %>
+    <% if num == @page %>
+      <span class="current-page"><%= num %></span>
+    <% else %>
+      <%= link_to num, books_path(page: num, per_page: @per_page, category_id: @selected_category_id, tag: @selected_tag), class: "page-link" %>
+    <% end %>
+  <% end %>
+
+  <% if @page < @total_pages %>
+    <%= link_to "Next", books_path(page: @page + 1, per_page: @per_page, category_id: @selected_category_id, tag: @selected_tag), class: "page-link" %>
+  <% end %>
+</nav>

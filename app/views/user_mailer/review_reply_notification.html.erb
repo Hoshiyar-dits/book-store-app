@@ -1,0 +1,17 @@
+<h1>Author replied to your review</h1>
+
+<p>Hello <%= @user.name.presence || @user.email %>,</p>
+
+<p>
+  The author replied to your review on
+  "<strong><%= @book.title %></strong>".
+</p>
+
+<p><strong>Your rating:</strong> <%= @review.rating %>/5</p>
+<p><strong>Your review:</strong> <%= @review.review %></p>
+<p><strong>Author reply:</strong> <%= @review_reply.body %></p>
+
+<p>
+  View book:
+  <%= link_to book_url(@book), book_url(@book) %>
+</p>

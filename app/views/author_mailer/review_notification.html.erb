@@ -1,0 +1,14 @@
+<h1>New Review Notification</h1>
+
+<p>Hello <%= @author.display_name %>,</p>
+
+<p>Your book "<%= @book.title %>" has a new review.</p>
+
+<p><strong>Reviewer:</strong> <%= @reviewer.email %></p>
+<p><strong>Rating:</strong> <%= @review.rating %>/5</p>
+<p><strong>Review:</strong> <%= @review.review %></p>
+
+<p>
+  View book:
+  <%= link_to book_url(@book), book_url(@book) %>
+</p>

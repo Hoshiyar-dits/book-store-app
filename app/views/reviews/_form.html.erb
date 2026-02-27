@@ -1,0 +1,34 @@
+<h3>Add a review</h3>
+
+<% if current_user.author? && book.authors.exists?(user_id: current_user.id) %>
+  <p class="muted">Authors cannot review their own books. You can reply to readers below.</p>
+<% else %>
+
+<%= form_with model: [book, review] do |f| %>
+  <% if review.errors.any? %>
+    <div>
+      <% review.errors.full_messages.each do |message| %>
+        <p><%= message %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :rating, "Rating" %>
+    <div class="star-input">
+      <% 5.downto(1) do |star| %>
+        <% input_id = "review_rating_#{star}" %>
+        <%= radio_button_tag "review[rating]", star, review.rating.to_i == star, id: input_id, required: true %>
+        <%= label_tag input_id, "★", class: "star-option", title: "#{star} star#{'s' if star > 1}" %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="field">
+    <%= f.label :review %>
+    <%= f.text_area :review, rows: 4 %>
+  </div>
+
+  <%= f.submit "Submit review", class: "btn btn-solid" %>
+<% end %>
+<% end %>

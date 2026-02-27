@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Book Store App" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header class="topbar">
+      <nav class="topbar-nav">
+        <%= link_to "Book Nook", root_path, class: "brand" %>
+        <% if user_signed_in? %>
+          <% if author_account? %>
+            <%= link_to "Dashboard", dashboard_path, class: "btn btn-outline" %>
+            <%= link_to "My Books", my_books_path, class: "btn btn-outline" %>
+            <%= link_to "Add Book", new_book_path, class: "btn btn-solid" %>
+          <% else %>
+            <%= link_to "Become Author", become_author_path, class: "btn btn-solid" %>
+          <% end %>
+          <span class="signed-in">Signed in as <%= current_user.email %></span>
+          <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "btn btn-outline" %>
+        <% else %>
+          <%= link_to "Sign in", new_user_session_path, class: "btn btn-outline" %>
+          <%= link_to "Sign up", new_user_registration_path, class: "btn btn-solid" %>
+        <% end %>
+      </nav>
+    </header>
+
+    <% flash.each do |type, message| %>
+      <p class="flash <%= type %>"><%= message %></p>
+    <% end %>
+
+    <main class="page-shell">
+      <%= yield %>
+    </main>
+  </body>
+</html>

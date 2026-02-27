@@ -1,0 +1,13 @@
+<section class="review-form-panel">
+  <h1>Become an Author</h1>
+  <p>Are you sure you want to become an author?</p>
+  <p>As an author, you can add, edit, and delete your own books.</p>
+
+  <%= form_with url: become_author_path, method: :post, local: true do |f| %>
+    <div class="tag-row actions-row">
+      <%= f.hidden_field :confirm, value: "yes" %>
+      <%= f.submit "Yes, Become Author", class: "btn btn-solid" %>
+      <%= link_to "No, Go Back", root_path, class: "btn btn-outline" %>
+    </div>
+  <% end %>
+</section>

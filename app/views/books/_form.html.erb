@@ -1,0 +1,58 @@
+<%= form_with model: @book, local: true do |f| %>
+  <% if @book.errors.any? %>
+    <div class="flash alert">
+      <% @book.errors.full_messages.each do |message| %>
+        <p><%= message %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :title %>
+    <%= f.text_field :title, required: true %>
+  </div>
+
+  <div class="field">
+    <%= f.label :description %>
+    <%= f.text_area :description, rows: 5 %>
+  </div>
+
+  <div class="field">
+    <%= f.label :price %>
+    <%= f.number_field :price, step: 0.01, min: 0, required: true %>
+  </div>
+
+  <div class="field">
+    <%= f.label :category_id, "Category" %>
+    <%= f.collection_select :category_id, @categories, :id, :name, prompt: "Select category", required: true %>
+  </div>
+
+  <div class="field">
+    <label>Choose Existing Tags</label>
+    <div class="tag-checklist">
+      <% @all_tags.each do |tag| %>
+        <label class="tag-check-item">
+          <%= check_box_tag "book[tag_ids][]", tag.id, @book.tags.any? { |t| t.id == tag.id } %>
+          <span><%= tag.name %></span>
+        </label>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="field">
+    <%= f.label :tag_names, "Add New Tags (comma-separated)" %>
+    <%= f.text_field :tag_names, value: @book_tag_names, placeholder: "rails, backend, api" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :cover_photo %>
+    <%= f.file_field :cover_photo %>
+  </div>
+
+  <div class="tag-row">
+    <%= f.submit (@book.persisted? ? "Update Book" : "Create Book"), class: "btn btn-solid" %>
+    <% if @book.persisted? %>
+      <%= link_to "Cancel", book_path(@book), class: "btn btn-outline" %>
+    <% end %>
+  </div>
+<% end %>

@@ -1,0 +1,6 @@
+<div id="average_rating">
+  <% average = book.average_rating %>
+  <strong>Average rating:</strong>
+  <span class="stars"><%= star_icons(average.round) %></span>
+  <span class="rating-pill"><%= format("%.2f", average) %></span>
+</div>

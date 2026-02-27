@@ -1,0 +1,45 @@
+<section class="review-form-panel">
+  <h2>Create Account</h2>
+
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+    <%= render "devise/shared/error_messages", resource: resource %>
+
+    <div class="field">
+      <%= f.label :name %>
+      <%= f.text_field :name, autofocus: true, autocomplete: "name" %>
+    </div>
+
+    <div class="field">
+      <%= f.label :email %>
+      <%= f.email_field :email, autocomplete: "email" %>
+      <% if resource.errors[:email].present? %>
+        <% if resource.errors.added?(:email, :taken) %>
+          <p class="field-error">This email already exists.</p>
+        <% else %>
+          <p class="field-error"><%= resource.errors[:email].first %></p>
+        <% end %>
+      <% end %>
+    </div>
+
+    <div class="field">
+      <%= f.label :password %>
+      <%= f.password_field :password, autocomplete: "new-password" %>
+    </div>
+
+    <div class="field">
+      <%= f.label :password_confirmation %>
+      <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+    </div>
+
+    <div class="field">
+      <%= f.label :role, "Sign up as" %>
+      <%= f.select :role, options_for_select([["User", "user"], ["Author", "author"]], params.dig(:user, :role)) %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "Sign up", class: "btn btn-solid" %>
+    </div>
+  <% end %>
+
+  <%= render "devise/shared/links" %>
+</section>

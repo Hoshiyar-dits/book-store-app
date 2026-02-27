@@ -1,0 +1,35 @@
+<article id="<%= dom_id(review) %>" class="review-item">
+  <p>
+    <strong><%= review.user.email %></strong>
+    rated
+    <span class="stars"><%= star_icons(review.rating) %></span>
+    (<%= review.rating %>/5)
+  </p>
+  <p><%= review.review %></p>
+  <p><small><%= l(review.created_at, format: :short) %></small></p>
+
+  <% if review.review_replies.any? %>
+    <div class="reply-list">
+      <% review.review_replies.each do |reply| %>
+        <div class="reply-item">
+          <strong>Author reply (<%= reply.user.email %>):</strong>
+          <p><%= reply.body %></p>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% book = local_assigns[:book] || review.book %>
+  <% viewer_signed_in = local_assigns.fetch(:viewer_signed_in, false) %>
+  <% viewer_user_id = local_assigns[:viewer_user_id] %>
+  <% allow_reply = local_assigns[:allow_reply] && viewer_signed_in && review.user_id != viewer_user_id %>
+  <% if allow_reply %>
+    <%= form_with model: [book, review, ReviewReply.new], local: true, class: "reply-form" do |f| %>
+      <div class="field">
+        <%= f.label :body, "Reply as author" %>
+        <%= f.text_area :body, rows: 2, required: true %>
+      </div>
+      <%= f.submit "Reply", class: "btn btn-outline" %>
+    <% end %>
+  <% end %>
+</article>
